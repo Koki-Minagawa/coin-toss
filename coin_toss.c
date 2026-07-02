@@ -6,15 +6,12 @@ int main() {
     int heads = 0;
     int tails = 0;
 
-    // 乱数の初期化
     srand((unsigned int)time(NULL));
 
     printf("Tossing a coin...\n");
 
     for (int i = 1; i <= 3; i++) {
-        // 0または1をランダムに生成 (0をHeads、1をTailsとする)
         int coin = rand() % 2;
-        
         if (coin == 0) {
             printf("Round %d: Heads\n", i);
             heads++;
@@ -25,6 +22,13 @@ int main() {
     }
 
     printf("Heads: %d, Tails: %d\n", heads, tails);
+
+    // ★手順5で追加するコード（表の回数が多ければ勝ち）
+    if (heads > tails) {
+        printf("You won\n");
+    } else {
+        printf("You lost\n");
+    }
 
     return 0;
 }
